@@ -2,26 +2,90 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laboratory 12 - Arrays and Objects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Record</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1
-    >Student Dashboard</h1>
 
-    <section class="card">
-      <h2>Student profile</h2>
-      <div id="profile" class="profile"></div>
-      <button id="updateProfileBtn">Promote to 2nd year</button>
+    <h1>Student Record</h1>
+  
+
+   
+    <section>
+      <h2 id="formTitle">Add a student</h2>
+
+      <form id="form" autocomplete="off">
+        <label>
+          ID
+          <input type="text" id="id" placeholder="2024-0006" required>
+        </label>
+
+        <label>
+          Name
+          <input type="text" id="name" placeholder="Full name" required>
+        </label>
+
+        <label>
+          Course
+          <input type="text" id="course" placeholder="BSIT" required>
+        </label>
+
+        <label>
+          Year level
+          <select id="year">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </label>
+
+        <label>
+          Grade
+          <input type="number" id="grade" step="0.01" min="1" max="5" placeholder="1.75" required>
+        </label>
+
+        <button type="submit" id="submitBtn">Add</button>
+        <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
+      </form>
+
+      <p id="msg" role="alert"></p>
     </section>
 
-    <section class="card">
-      <h2>Subjects</h2>
-      <ol id="subjectList" class="subject-list"></ol>
-      <button id="changeSubjectBtn">Replace the 3rd subject</button>
+    
+    <section>
+      <h2>Students</h2>
+
+      <div class="row">
+        <input type="text" id="search" placeholder="Filter by name" aria-label="Filter by name">
+      </div>
+
+      <div class="wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Year</th>
+              <th>Grade</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
     </section>
+
+    
+    <section>
+      <h2>Index check</h2>
+      <ol id="log"></ol>
+    </section>
+
   </main>
 
   <script src="app.js"></script>
