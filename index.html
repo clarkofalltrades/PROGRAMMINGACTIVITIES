@@ -1,135 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browser-Based List Manager</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratory 15 - Repeated Browser Output</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+<h1>Laboratory 15 - Repeated Browser Output</h1>
 
-    <h1>Browser-Based List Manager</h1>
-    <p class="sub">Laboratory 14: add, remove, search, and sort the student records.</p>
 
-    <!-- ADD / EDIT FORM (Week 13) -->
-    <section>
-      <h2 id="formTitle">Add a student</h2>
+<h2>1. Loop-Tracing Worksheet</h2>
+<p class="note">Traced by hand before coding. The "Check" buttons run the real code to confirm the trace.</p>
 
-      <form id="form" autocomplete="off">
-        <label>
-          ID
-          <input type="text" id="id" placeholder="2024-0006" required>
-        </label>
+<h3>Snippet A (for)</h3>
+<pre>let sum = 0;
+for (let i = 1; i &lt;= 4; i++) { sum += i; }</pre>
+<table>
+  <tr><th>Iteration</th><th>i (at test)</th><th>i &lt;= 4?</th><th>sum after</th></tr>
+  <tr><td>1</td><td>1</td><td>true</td><td>1</td></tr>
+  <tr><td>2</td><td>2</td><td>true</td><td>3</td></tr>
+  <tr><td>3</td><td>3</td><td>true</td><td>6</td></tr>
+  <tr><td>4</td><td>4</td><td>true</td><td>10</td></tr>
+  <tr><td>-</td><td>5</td><td>false</td><td>loop ends</td></tr>
+</table>
+<p><b>Final sum = 10.</b> <button onclick="traceA()">Check</button> <span id="traceA"></span></p>
 
-        <label>
-          Name
-          <input type="text" id="name" placeholder="Full name" required>
-        </label>
+<h3>Snippet B (while)</h3>
+<pre>let n = 20, steps = 0;
+while (n &gt; 1) { n = Math.floor(n / 2); steps++; }</pre>
+<table>
+  <tr><th>Iteration</th><th>n before</th><th>n &gt; 1?</th><th>n after</th><th>steps</th></tr>
+  <tr><td>1</td><td>20</td><td>true</td><td>10</td><td>1</td></tr>
+  <tr><td>2</td><td>10</td><td>true</td><td>5</td><td>2</td></tr>
+  <tr><td>3</td><td>5</td><td>true</td><td>2</td><td>3</td></tr>
+  <tr><td>4</td><td>2</td><td>true</td><td>1</td><td>4</td></tr>
+  <tr><td>-</td><td>1</td><td>false</td><td>loop ends</td><td>4</td></tr>
+</table>
+<p><b>Final n = 1, steps = 4.</b> <button onclick="traceB()">Check</button> <span id="traceB"></span></p>
 
-        <label>
-          Course
-          <input type="text" id="course" placeholder="BSIT" required>
-        </label>
+<h3>Snippet C (do...while)</h3>
+<pre>let x = 7, runs = 0;
+do { x -= 3; runs++; } while (x &gt; 0);</pre>
+<table>
+  <tr><th>Iteration</th><th>x after body</th><th>runs</th><th>x &gt; 0?</th></tr>
+  <tr><td>1</td><td>4</td><td>1</td><td>true</td></tr>
+  <tr><td>2</td><td>1</td><td>2</td><td>true</td></tr>
+  <tr><td>3</td><td>-2</td><td>3</td><td>false, stop</td></tr>
+</table>
+<p><b>Final x = -2, runs = 3.</b> <button onclick="traceC()">Check</button> <span id="traceC"></span></p>
 
-        <label>
-          Year level
-          <select id="year">
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-          </select>
-        </label>
 
-        <label>
-          Grade
-          <input type="number" id="grade" step="0.01" min="1" max="5" placeholder="1.75" required>
-        </label>
+<h2>2. for, while, and do...while Exercises</h2>
+<button onclick="runLoopExercises()">Run all three</button>
+<ul class="out" id="loopOut"></ul>
+<pre>// FOR: the number of repetitions is known in advance (exactly 5 squares),
+// so the counter's start, test, and update fit neatly on one line.
+for (let i = 1; i &lt;= 5; i++) { squares.push(i * i); }
 
-        <!-- Add button: pushes the new record from the form, then re-renders -->
-        <button type="submit" id="submitBtn">Add</button>
-        <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
-      </form>
+// WHILE: the number of repetitions is NOT known; we repeat until a condition
+// changes (keep halving until under 1). It may run zero times.
+let v = 100; while (v &gt;= 1) { v = v / 2; halvings++; }
 
-      <p id="msg" role="alert"></p>
-    </section>
+// DO...WHILE: the body must run at least once before any check (we always need
+// one attempt before deciding whether to try again).
 
-    <!-- CONTROL PANEL (Lab 14) -->
-    <section>
-      <h2>Control panel</h2>
+let attempt = 0; do { attempt++; } while (attempt * attempt &lt; 50);</pre>
 
-      <div class="panel">
-        <div class="ctrl">
-          <label for="removeId">Remove by student ID</label>
-          <div class="inline">
-            <input type="text" id="removeId" placeholder="2024-0003">
-            <button type="button" id="removeBtn" class="danger">Remove</button>
-          </div>
-        </div>
 
-        <div class="ctrl">
-          <label for="search">Search by name</label>
-          <input type="text" id="search" placeholder="Filter by name">
-        </div>
+<h2>3-4. Multiplication Table (nested loop, HTML table)</h2>
+<p>
+  Number: <input type="number" id="mtNum" value="7">
+  Up to: <input type="number" id="mtMax" value="10" style="width:70px">
+  <button onclick="buildTable()">Generate</button>
+</p>
+<div id="mtOut"></div>
 
-        <div class="ctrl">
-          <span class="lbl">Sort</span>
-          <div class="inline">
-            <button type="button" id="sortGradeAsc"  class="ghost">Grade ↑</button>
-            <button type="button" id="sortGradeDesc" class="ghost">Grade ↓</button>
-            <button type="button" id="sortNameAsc"   class="ghost">Name A-Z</button>
-          </div>
-        </div>
-      </div>
 
-      <p id="ctrlMsg" role="status"></p>
-    </section>
+<h2>5. Records Section (loop over an array)</h2>
+<div id="recOut"></div>
 
-    <section>
-      <h2>Students</h2>
 
-      <div class="wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Index</th>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Course</th>
-              <th>Year</th>
-              <th>Grade</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-    </section>
+<h2>6. Debugging Exercise</h2>
 
-    <section>
-      <h2>Index check</h2>
-      <ol id="log"></ol>
-    </section>
+<h3>Bug 1: Infinite loop</h3>
+<pre class="bad">// BUGGY: i is never changed, so i &lt; 5 is always true.
+let i = 0;
+while (i &lt; 5) { console.log(i); }</pre>
+<pre class="good">// FIXED: update the counter inside the loop.
+let i = 0;
+while (i &lt; 5) { console.log(i); i++; }</pre>
+<p>Fixed output: <button onclick="fixInfinite()">Run</button> <span id="dbg1"></span></p>
 
-    <!-- TEST RESULTS (Lab 14, step 6) -->
-    <section>
-      <h2>Test results</h2>
-      <p class="sub">Runs against the original four records, so your edits above do not affect the results.</p>
-      <button type="button" id="runTestsBtn">Run tests</button>
+<h3>Bug 2: Off-by-one error</h3>
+<pre class="bad">// BUGGY: valid indexes are 0..length-1, but &lt;= runs one extra time.
+const fruits = ["apple", "banana", "cherry"];
+for (let i = 0; i &lt;= fruits.length; i++) { console.log(fruits[i]); }
+// prints: apple, banana, cherry, undefined</pre>
+<pre class="good">// FIXED: use &lt; instead of &lt;=.
+for (let i = 0; i &lt; fruits.length; i++) { console.log(fruits[i]); }</pre>
+<p>Buggy output: <span id="dbg2a"></span><br>
+   Fixed output: <span id="dbg2b"></span>
+   <button onclick="fixOffByOne()">Run</button></p>
 
-      <div class="wrap">
-        <table id="testTable" hidden>
-          <thead>
-            <tr><th>Test</th><th>Input</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
-          </thead>
-          <tbody id="testBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <script src="app.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
