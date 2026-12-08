@@ -1,56 +1,65 @@
-/**
- * File Name: app.js
- * Name: Mapalo, Clark James A./Mapalo, Daniela Fritz A.
- * Section and Course: BSIT - 1M
- * PROGRAMMING 01 Week 10/Laboratory - 10
- * Purpose: Reads the name and age when the button is clicked, validates
- *          them, and writes a message into the page.
- */
+// 1. IN HERE ARE THE DATA (arrays and objects)
+const subjects = ["Mathematics", "English", "Science", "History", "Computer Programming"];
 
+const student = {
+  name: "Clarionne Mapalo",
+  studentId: "2026-0703",
+  course: "BS Information Technology",
+  yearLevel: "1st Year"
+};
 
-const nameInput = document.getElementById("nameInput");
-const ageInput = document.getElementById("ageInput");
-const submitBtn = document.getElementById("submitBtn");
-const result = document.getElementById("result");
+// 2. IT RENDER FUNCTIONS (draw the data on the page)
+function renderSubjects() {
+  const list = document.getElementById("subjectList");
+  list.innerHTML = "";                       // clear the old list first
 
-/**
- * Purpose:    Checks the name and age, then builds the message to show.
- * Parameters: name    {string} - text from the name box
- *             ageText {string} - text from the age box
- * Returns:    {object} { ok: boolean, message: string }
- */
-function buildResult(name, ageText) {
-    const cleanName = name.trim();
-
-    
-    if (cleanName === "") {
-        return { ok: false, message: "Please enter your name." };
-    }
-     if (/\d/.test(cleanName)) {
-        return { ok: false, message: "Error: please put a correct name." };
-    }
-    if (ageText === "") {
-        return { ok: false, message: "Please enter your age." };
-    }
-
-    const age = Number(ageText);
-    if (!Number.isInteger(age) || age < 0 || age > 120) {
-        return { ok: false, message: "Age must be a whole number from 0 to 120." };
-    }
-
-    return { ok: true, message: `Hello, ${cleanName}! Next year you will be ${age + 1}.` };
+  for (let i = 0; i < subjects.length; i++) {
+    const li = document.createElement("li");
+    li.className = "subject-item";
+    li.textContent = subjects[i];
+    list.appendChild(li);
+  }
 }
 
-/**
- * Purpose:    It will run once the button is clicked this reads both inputs and
- *             writes the result into the page.
- */
-function showResult() {
-    const outcome = buildResult(nameInput.value, ageInput.value);
+function renderProfile() {
+  const box = document.getElementById("profile");
+  box.innerHTML = "";                        // clear the old profile first
 
-    result.textContent = outcome.message;
-    result.className = outcome.ok ? "success" : "error";
+  const labels = {
+    name: "Name",
+    studentId: "Student ID",
+    course: "Course",
+    yearLevel: "Year level"
+  };
+
+  for (const key in student) {
+    const line = document.createElement("p");
+    line.className = "profile-line";
+
+    const label = document.createElement("span");
+    label.className = "profile-label";
+    label.textContent = labels[key] + ": ";
+
+    const value = document.createElement("span");
+    value.className = "profile-value";
+    value.textContent = student[key];
+
+    line.append(label, value);
+    box.appendChild(line);
+  }
 }
 
-// Connect the button click to the function
-submitBtn.addEventListener("click", showResult);
+// 3. BUTTONS
+document.getElementById("changeSubjectBtn").addEventListener("click", function () {
+  subjects[2] = "Web Development";           // change one array element
+  renderSubjects();                          // re-render the list
+});
+
+document.getElementById("updateProfileBtn").addEventListener("click", function () {
+  student.yearLevel = "2nd Year";            // update one object property
+  renderProfile();                           // re-render the profile
+});
+
+// 4. IT SHOWS EVERYTHING WHEN THE PAGE FIRST LOADS
+renderSubjects();
+renderProfile();
