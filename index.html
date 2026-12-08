@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Record</title>
+  <title>Browser-Based List Manager</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
 
-    <h1>Student Record</h1>
-  
+    <h1>Browser-Based List Manager</h1>
+    <p class="sub">Laboratory 14: add, remove, search, and sort the student records.</p>
 
-   
+    <!-- ADD / EDIT FORM (Week 13) -->
     <section>
       <h2 id="formTitle">Add a student</h2>
 
@@ -47,6 +47,7 @@
           <input type="number" id="grade" step="0.01" min="1" max="5" placeholder="1.75" required>
         </label>
 
+        <!-- Add button: pushes the new record from the form, then re-renders -->
         <button type="submit" id="submitBtn">Add</button>
         <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
       </form>
@@ -54,13 +55,39 @@
       <p id="msg" role="alert"></p>
     </section>
 
-    
+    <!-- CONTROL PANEL (Lab 14) -->
+    <section>
+      <h2>Control panel</h2>
+
+      <div class="panel">
+        <div class="ctrl">
+          <label for="removeId">Remove by student ID</label>
+          <div class="inline">
+            <input type="text" id="removeId" placeholder="2024-0003">
+            <button type="button" id="removeBtn" class="danger">Remove</button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <label for="search">Search by name</label>
+          <input type="text" id="search" placeholder="Filter by name">
+        </div>
+
+        <div class="ctrl">
+          <span class="lbl">Sort</span>
+          <div class="inline">
+            <button type="button" id="sortGradeAsc"  class="ghost">Grade ↑</button>
+            <button type="button" id="sortGradeDesc" class="ghost">Grade ↓</button>
+            <button type="button" id="sortNameAsc"   class="ghost">Name A-Z</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="ctrlMsg" role="status"></p>
+    </section>
+
     <section>
       <h2>Students</h2>
-
-      <div class="row">
-        <input type="text" id="search" placeholder="Filter by name" aria-label="Filter by name">
-      </div>
 
       <div class="wrap">
         <table>
@@ -80,10 +107,25 @@
       </div>
     </section>
 
-    
     <section>
       <h2>Index check</h2>
       <ol id="log"></ol>
+    </section>
+
+    <!-- TEST RESULTS (Lab 14, step 6) -->
+    <section>
+      <h2>Test results</h2>
+      <p class="sub">Runs against the original four records, so your edits above do not affect the results.</p>
+      <button type="button" id="runTestsBtn">Run tests</button>
+
+      <div class="wrap">
+        <table id="testTable" hidden>
+          <thead>
+            <tr><th>Test</th><th>Input</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+          </thead>
+          <tbody id="testBody"></tbody>
+        </table>
+      </div>
     </section>
 
   </main>

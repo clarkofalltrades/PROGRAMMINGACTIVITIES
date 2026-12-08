@@ -6,6 +6,7 @@
   --border: #d3dbe4;
   --accent: #1f5fa8;
   --danger: #b3302a;
+  --ok: #1b7a2b;
   --radius: 6px;
 }
 
@@ -19,6 +20,7 @@
     --border: #33404f;
     --accent: #6aa7e8;
     --danger: #ef7b73;
+    --ok: #6fcf85;
   }
 }
 
@@ -72,7 +74,8 @@ form {
   align-items: end;
 }
 
-label {
+label,
+.lbl {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -90,15 +93,42 @@ select {
   border-radius: var(--radius);
 }
 
-#msg {
+#msg,
+#ctrlMsg {
   min-height: 1.4em;
   margin: 8px 0 0;
   font-size: 0.9rem;
   color: var(--danger);
 }
 
-.row {
-  margin-bottom: 10px;
+#ctrlMsg.ok {
+  color: var(--ok);
+}
+
+
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inline input {
+  flex: 1;
+  min-width: 0;
 }
 
 
@@ -123,7 +153,7 @@ button.danger {
   border-color: var(--danger);
 }
 
-/* Keyboard focus */
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
@@ -166,6 +196,20 @@ td.empty {
   padding: 28px;
   text-align: center;
   color: var(--muted);
+}
+
+#testTable {
+  margin-top: 12px;
+}
+
+td.pass {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+td.fail {
+  color: var(--danger);
+  font-weight: 600;
 }
 
 
